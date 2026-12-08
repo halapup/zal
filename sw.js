@@ -1,4 +1,4 @@
-const CACHE = 'zal-v1';
+const CACHE = 'zal-v2';
 const ASSETS = [
   './',
   './index.html',
