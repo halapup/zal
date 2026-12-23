@@ -430,7 +430,7 @@ var OLD_PLAN=[
  ]}
 ];
 
-var PLAN_REV=2;
+var PLAN_REV=3;
 var WARMUP={
   A:'5–8 мин лёгкого кардио + суставная разминка.\nЖим лёжа: гриф×10, 20×6, 30×4. Тяга верха: 1 лёгкий подход ×8.\nОтдых: база 2–3 мин, изоляция 60–90 сек.',
   B:'5–8 мин лёгкого кардио + суставная разминка.\nУзкий жим: гриф×10, 15×6. Тяга блока: 1 лёгкий подход ×8.\nОтдых: база 2–3 мин, изоляция 60–90 сек.'
@@ -438,7 +438,7 @@ var WARMUP={
 
 function newPlanWeeks(){
   var out=[];
-  for(var w=3;w<=8;w++){
+  for(var w=1;w<=4;w++){
     var odd=(w%2===1), a, b;
     if(odd){
       a=[
@@ -496,7 +496,19 @@ function newPlanWeeks(){
   return out;
 }
 
-var PLAN0=OLD_PLAN.slice(0,2).concat(newPlanWeeks());
+var PLAN0=newPlanWeeks();
+
+function applyPlanV3(d){
+  var ns=mondayOf(todayD());
+  d.start=ymd(ns);
+  for(var i=0;i<d.logs.length;i++){
+    var lg=d.logs[i];
+    if(lg.date) lg.week=Math.round((pd(lg.date)-ns)/(7*DAY));
+  }
+  d.plan=clone(PLAN0);
+  d.planRev=PLAN_REV;
+  d.draft=null;
+}
 
 var CARDIO=[
  {B:{m:8,n:'легко'},C:{m:8,n:'легко'}},
@@ -565,18 +577,14 @@ function load(){
     if(!Array.isArray(d.logs)) d.logs=[];
     if(!d.start) d.start=START_DEFAULT;
     if(!d.planRev||d.planRev<PLAN_REV){
-      if(JSON.stringify(d.plan)===JSON.stringify(OLD_PLAN)){
-        d.plan=clone(PLAN0);
-        d.planRev=PLAN_REV;
-        d.draft=null;
-      }
+      if(d.planRev===2||JSON.stringify(d.plan)===JSON.stringify(OLD_PLAN)) applyPlanV3(d);
     }
     d.v=1;
     return d;
   }catch(e){return seed();}
 }
 function seed(){
-  return {v:1,start:START_DEFAULT,plan:clone(PLAN0),planRev:PLAN_REV,logs:[],draft:null,lastExport:0,seenHelp:false};
+  return {v:1,start:ymd(mondayOf(todayD())),plan:clone(PLAN0),planRev:PLAN_REV,logs:[],draft:null,lastExport:0,seenHelp:false};
 }
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function save(){
@@ -1745,10 +1753,10 @@ function screenPlan(){
   if(!db.planRev||db.planRev<PLAN_REV){
     node.appendChild(h('div',{class:'banner'},
       h('b',null,'Доступен новый план'),
-      h('p',null,'Недели 3–8: понедельник и среда — верх, пятница — ноги по плану тренера. Журнал и прошлые недели не изменятся, черновик тренировки сбросится.'),
+      h('p',null,'Программа из 4 недель, начиная с этой недели: понедельник и среда — верх, пятница — ноги по плану тренера. Старые записи останутся в истории, черновик тренировки сбросится.'),
       h('button',{class:'btn',style:'max-width:240px',onclick:async function(){
-        if(await ask('Загрузить новый план?','Недели 3–8 заменятся новой версией. Записи журнала сохранятся.','Загрузить')){
-          db.plan=clone(PLAN0); db.planRev=PLAN_REV; db.draft=null; save(); render(); toast('План обновлён');
+        if(await ask('Загрузить новый план?','Старт программы — с этой недели, 4 новые недели заменят текущий план. Записи журнала сохранятся в истории.','Загрузить')){
+          applyPlanV3(db); save(); render(); toast('План обновлён');
         }
       }},'Загрузить новый план')
     ));

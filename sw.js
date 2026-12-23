@@ -1,4 +1,4 @@
-const CACHE = 'zal-v2';
+const CACHE = 'zal-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
 
   if (e.request.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-store' })
         .then((res) => put(e.request, res))
         .catch(() => caches.match('./index.html'))
     );
