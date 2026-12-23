@@ -103,6 +103,9 @@ body.notabs .tabs{display:none}
 .day.miss .st{color:var(--dim)}
 .day.next{box-shadow:inset 3px 0 0 var(--acc)}
 .day.extra .ttl b{color:var(--mut);font-weight:500}
+.day.info{cursor:default}
+.day.info .ttl b{color:var(--mut);font-weight:500}
+.day.info .ttl span{color:var(--dim)}
 .day .plus{width:26px;height:26px;flex:0 0 26px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);display:grid;place-items:center;font-size:15px;padding:0}
 
 .cap{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin:14px 16px 2px}
@@ -166,12 +169,15 @@ body.notabs .tabs{display:none}
 .btn:active:not(:disabled){transform:scale(.985)}
 
 .timer{position:fixed;left:0;right:0;bottom:calc(66px + var(--safe-b));z-index:35;background:var(--timerbg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.timer .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:7px;padding:8px 12px}
+.timer .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:5px;padding:8px 12px}
 .timer .lbl{font-size:11px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase;flex:0 0 auto;margin-right:2px}
-.timer .tbtn{height:38px;min-width:52px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:13px;font-weight:600}
+.timer .tbtn{height:38px;min-width:38px;padding:0 6px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:13px;font-weight:600}
+@media (max-width:365px){.timer .lbl{display:none}}
 .timer .tbtn.on{color:var(--accText);border-color:var(--accsoftline);background:var(--accsoft)}
 .timer .tleft{flex:1;text-align:center;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .timer.done .tleft{color:var(--ok)}
+.warmup{margin:12px 12px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:10px 12px;font-size:12.5px;color:var(--mut);line-height:1.55;white-space:pre-line}
+.warmup b{display:block;color:var(--tx);font-size:11px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
 .timer .stop{height:38px;width:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:15px;padding:0}
 
 .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);min-height:58px;cursor:pointer}
@@ -268,26 +274,32 @@ var EX={
   row_n:{n:'Горизонтальная тяга блока · нейтральный хват',g:'Спина',m:'kg'},
   row_o:{n:'Горизонтальная тяга блока · другой хват',g:'Спина',m:'kg'},
   incline_m:{n:'Жим на наклонной в тренажёре',g:'Грудь',m:'kg',fam:'incline'},
-  incline_d:{n:'Жим гантелей на наклонной',g:'Грудь',m:'kg',fam:'incline'},
-  lateral:{n:'Разведение гантелей в стороны',g:'Плечи',m:'kg'},
+  incline_d:{n:'Жим гантелей на наклонной',g:'Грудь',m:'kg',fam:'incline',db:true},
+  chest_press:{n:'Chest press (жим в тренажёре)',g:'Грудь',m:'kg'},
+  pec_deck:{n:'Сведение в тренажёре (pec deck)',g:'Грудь',m:'kg'},
+  lateral:{n:'Разведение гантелей в стороны',g:'Плечи',m:'kg',db:true},
   curl_ez:{n:'Сгибание рук с EZ-грифом стоя',g:'Бицепс',m:'kg',fam:'curl'},
   curl_scott:{n:'Сгибание рук на скамье Скотта',g:'Бицепс',m:'kg',fam:'curl'},
-  tri_push:{n:'Разгибание рук на верхнем блоке',g:'Трицепс',m:'kg'},
+  tri_push:{n:'Разгибание рук на блоке (канат)',g:'Трицепс',m:'kg'},
   crunch:{n:'Скручивания на верхнем блоке',g:'Пресс',m:'kg'},
+  crunch_bw:{n:'Скручивания (свой вес)',g:'Пресс',m:'reps'},
   leg_press:{n:'Жим ногами',g:'Ноги',m:'kg'},
   leg_curl:{n:'Сгибание ног в тренажёре',g:'Ноги',m:'kg'},
   calf:{n:'Подъём на носки в Смите',g:'Ноги',m:'kg'},
   hyper:{n:'Гиперэкстензия',g:'Спина',m:'reps'},
   sh_press:{n:'Жим плечами в тренажёре',g:'Плечи',m:'kg'},
-  rear:{n:'Разведение рук на заднюю дельту',g:'Плечи',m:'kg',fam:'rear'},
-  rear_b:{n:'Разведение гантелей в наклоне на заднюю дельту',g:'Плечи',m:'kg',fam:'rear'},
-  shrug:{n:'Шраги с гантелями',g:'Трапеции',m:'kg'},
+  rear:{n:'Задняя дельта в тренажёре',g:'Плечи',m:'kg',fam:'rear'},
+  rear_b:{n:'Разведение гантелей в наклоне на заднюю дельту',g:'Плечи',m:'kg',fam:'rear',db:true},
+  shrug:{n:'Шраги с гантелями',g:'Трапеции',m:'kg',db:true},
   knee:{n:'Подъём коленей в упоре или висе',g:'Пресс',m:'reps'},
   cg_bench:{n:'Жим штанги узким хватом',g:'Грудь',m:'kg'},
   pullover:{n:'Пуловер с EZ-грифом лёжа',g:'Грудь',m:'kg'},
-  hammer:{n:'Молотковые сгибания',g:'Бицепс',m:'kg'},
+  hammer:{n:'Молотковые сгибания',g:'Бицепс',m:'kg',db:true},
   oh_db:{n:'Разгибание гантели из-за головы сидя с опорой',g:'Трицепс',m:'kg',fam:'oh'},
   oh_ez:{n:'Разгибание рук из-за головы с EZ-грифом лёжа',g:'Трицепс',m:'kg',fam:'oh'},
+  db_row:{n:'Тяга гантели одной рукой в наклоне с опорой',g:'Спина',m:'kg'},
+  db_row2:{n:'Тяга гантелей двумя руками в наклоне с опорой',g:'Спина',m:'kg',db:true},
+  db_sp:{n:'Жим гантелей сидя',g:'Плечи',m:'kg',db:true},
   plank:{n:'Планка',g:'Пресс',m:'sec'},
   side_plank:{n:'Боковая планка',g:'Пресс',m:'sec'}
 };
@@ -301,7 +313,7 @@ function I(ex,sets,reps,hint,preset,mark){
   return {ex:ex,sets:sets,reps:reps,hint:hint||'',preset:preset||null,mark:mark||''};
 }
 
-var PLAN0=[
+var OLD_PLAN=[
  {days:[
   {type:'B',items:[
    I('leg_press',3,'10–12','40 / 60 кг',[60,60,60]),
@@ -418,11 +430,79 @@ var PLAN0=[
  ]}
 ];
 
+var PLAN_REV=2;
+var WARMUP={
+  A:'5–8 мин лёгкого кардио + суставная разминка.\nЖим лёжа: гриф×10, 20×6, 30×4. Тяга верха: 1 лёгкий подход ×8.\nОтдых: база 2–3 мин, изоляция 60–90 сек.',
+  B:'5–8 мин лёгкого кардио + суставная разминка.\nУзкий жим: гриф×10, 15×6. Тяга блока: 1 лёгкий подход ×8.\nОтдых: база 2–3 мин, изоляция 60–90 сек.'
+};
+
+function newPlanWeeks(){
+  var out=[];
+  for(var w=3;w<=8;w++){
+    var odd=(w%2===1), a, b;
+    if(odd){
+      a=[
+        I('bench',4,'8–10','40 / 40 / 40 / 45',[40,40,40,45],'su'),
+        I('latpull',4,'10','26 / 32 / 37 / 37',[26,32,37,37],'su'),
+        I('row_n',4,'10','28 / 28 / 28 / 34',[28,28,28,34],'su'),
+        I('incline_d',3,'10–12','15 кг (2×7,5)',[15,15,15],'su'),
+        I('lateral',3,'12–15','10 кг (2×5)',[10,10,10],'su'),
+        I('rear',3,'12–15','20 кг (2×10)',[20,20,20],'su'),
+        I('curl_ez',3,'10','20 кг (гриф 10 + 10)',[20,20,20],'su'),
+        I('tri_push',3,'10–12','30 кг (канат)',[30,30,30],'su'),
+        I('crunch_bw',3,'12–15','свой вес')
+      ];
+      b=[
+        I('cg_bench',3,'8–10','25 кг (гриф 20 + 2×2,5)',[25,25,25],'su'),
+        I('chest_press',3,'12','20 кг (стек)',[20,20,20],'su'),
+        I('row_o',3,'12','20 кг (стек)',[20,20,20],'su'),
+        I('db_row',3,'10–12 на руку','вес одной гантели',null,'pick'),
+        I('sh_press',3,'10','20 кг (стек)',[20,20,20],'su'),
+        I('shrug',3,'12–15','20 кг (2×10)',[20,20,20],'su'),
+        I('hyper',3,'12–15','свой вес'),
+        I('hammer',3,'10–12','',null,'pick'),
+        I('crunch_bw',3,'12–15','свой вес')
+      ];
+    }else{
+      a=[
+        I('bench',4,'8–10','40 / 40 / 40 / 45',[40,40,40,45],'su'),
+        I('latpull',4,'10','26 / 32 / 37 / 37',[26,32,37,37],'su'),
+        I('row_n',4,'10','28 / 28 / 28 / 34',[28,28,28,34],'su'),
+        I('incline_m',3,'10–12','16–20 кг',null,'same'),
+        I('lateral',3,'12–15','10 кг (2×5)',[10,10,10],'su'),
+        I('rear_b',3,'12–15','',null,'pick'),
+        I('curl_scott',3,'10','',null,'pick'),
+        I('oh_ez',3,'10–12','',null,'pick'),
+        I('knee',3,'10–15','свой вес')
+      ];
+      b=[
+        I('cg_bench',3,'8–10','25 кг (гриф 20 + 2×2,5)',[25,25,25],'su'),
+        I('pec_deck',3,'12–15','',null,'pick'),
+        I('row_o',3,'12','20 кг (стек)',[20,20,20],'su'),
+        I('db_row2',3,'10–12','',null,'pick'),
+        I('db_sp',3,'8–10','',null,'pick'),
+        I('shrug',3,'12–15','20 кг (2×10)',[20,20,20],'su'),
+        I('hyper',3,'12–15','свой вес'),
+        I('hammer',3,'10–12','',null,'pick'),
+        I('crunch_bw',3,'12–15','свой вес')
+      ];
+    }
+    out.push({days:[
+      {type:'A',title:'Грудь, спина, плечи, руки, пресс',short:'Грудь, спина, плечи, руки',items:a},
+      {type:'B',title:'Грудь, спина, плечи, руки, пресс',short:'Грудь, спина, плечи, руки',items:b},
+      {type:'C',title:'Ноги',short:'Ноги',note:'По плану тренера по бегу',items:[]}
+    ]});
+  }
+  return out;
+}
+
+var PLAN0=OLD_PLAN.slice(0,2).concat(newPlanWeeks());
+
 var CARDIO=[
  {B:{m:8,n:'легко'},C:{m:8,n:'легко'}},
  {A:{m:10,n:'умеренно'},B:{m:8,n:'легко'},C:{m:10,n:'умеренно'}},
  {A:{m:12,n:'умеренно'},B:{m:9,n:'легко'},C:{m:12,n:'интервалы: 1 мин быстро / 1 мин спокойно × 5–6'}},
- {A:{m:13,n:'умеренно'},B:{m:9,n:'легко'},C:{m:13,n:'интервалы: 1 мин быстро / 1 мин спокойно × 5–6'}}
+ {A:{m:13,n:'умеренно'},B:{m:9,n:'легко'}}
 ];
 
 var DAY=864e5;
@@ -484,12 +564,19 @@ function load(){
     if(!Array.isArray(d.plan)||!d.plan.length) d.plan=clone(PLAN0);
     if(!Array.isArray(d.logs)) d.logs=[];
     if(!d.start) d.start=START_DEFAULT;
+    if(!d.planRev||d.planRev<PLAN_REV){
+      if(JSON.stringify(d.plan)===JSON.stringify(OLD_PLAN)){
+        d.plan=clone(PLAN0);
+        d.planRev=PLAN_REV;
+        d.draft=null;
+      }
+    }
     d.v=1;
     return d;
   }catch(e){return seed();}
 }
 function seed(){
-  return {v:1,start:START_DEFAULT,plan:clone(PLAN0),logs:[],draft:null,lastExport:0,seenHelp:false};
+  return {v:1,start:START_DEFAULT,plan:clone(PLAN0),planRev:PLAN_REV,logs:[],draft:null,lastExport:0,seenHelp:false};
 }
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function save(){
@@ -512,6 +599,8 @@ function itemsFor(w,t){
   return [];
 }
 function dayExists(w,t){return !!planDay(w,t);}
+function dayTitle(w,t){var d=planDay(w,t);return (d&&d.title)||TITLES[t];}
+function dayShort(w,t){var d=planDay(w,t);return (d&&d.short)||SHORT[t];}
 
 function lastFor(exId,excludeId,before){
   var best=null;
@@ -689,6 +778,11 @@ function draftFromLog(log){
     }
     d.items[it.ex]={sets:sets};
   }
+  for(var k2=0;k2<log.items.length;k2++){
+    var li=log.items[k2];
+    if(d.items[li.ex]) continue;
+    d.items[li.ex]={extra:true,sets:li.sets.map(function(s){return {w:s.w==null?'':s.w,r:s.r==null?'':s.r,done:true};})};
+  }
   return d;
 }
 function isDraftKey(w,t){return db.draft&&db.draft.week===w&&db.draft.type===t;}
@@ -757,7 +851,7 @@ function screenWorkout(r){
   var head={
     back:'#/',
     title:(type==='A'?'Пн':type==='B'?'Ср':'Пт')+' · '+type,
-    sub:dateLabel+' · '+TITLES[type]
+    sub:dateLabel+' · '+dayTitle(week,type)
   };
 
   var top=h('div',{class:'sect'},
@@ -773,9 +867,18 @@ function screenWorkout(r){
   );
   node.appendChild(top);
 
+  if(WARMUP[type]){
+    node.appendChild(h('div',{class:'warmup'},h('b',null,'Разминка'),h('div',null,WARMUP[type])));
+  }
+
   var CARD={};
   for(var i=0;i<items.length;i++){
     var it=items[i];
+    if(!draft.items[it.ex]){
+      var ss=[];
+      for(var j=0;j<it.sets;j++) ss.push({w:'',r:'',done:false});
+      draft.items[it.ex]={sets:ss};
+    }
     var g=ghostFor(it,draft.editLogId,draft.date);
     CARD[it.ex]={item:it,ghost:g,draft:draft};
     var card=buildCard(it,g,draft,CARD);
@@ -850,15 +953,16 @@ function buildSet(item,ghost,draft,i,foot){
 
   var inpW,inpR;
   if(ex.m==='kg'){
+    var step=ex.db?5:2.5;
     inpW=h('input',{class:'w',type:'text',inputmode:'decimal',autocomplete:'off',placeholder:g.w!=null?fmtNum(g.w):'—',value:st.w===''?'':fmtNum(st.w)});
     inpW.addEventListener('input',function(){st.w=inpW.value;draft.dirty=true;queueSave();});
     inpW.addEventListener('change',save);
     row.appendChild(inpW);
     row.appendChild(h('button',{class:'plus',type:'button',onclick:function(){
       var base=inpW.value!==''?num(inpW.value):(g.w!=null?g.w:0);
-      var v=Math.round((base+2.5)*10)/10;
+      var v=Math.round((base+step)*10)/10;
       inpW.value=fmtNum(v); st.w=v; draft.dirty=true; queueSave();
-    }},'+2.5'));
+    }},'+'+fmtNum(step)));
     row.appendChild(h('span',{class:'x'},'×'));
   }
   inpR=h('input',{class:'r',type:'text',inputmode:'numeric',autocomplete:'off',placeholder:g.r!=null?String(g.r):'—',value:st.r===''?'':String(st.r)});
@@ -948,7 +1052,7 @@ function buildCardio(draft,week,type){
 var TIM={end:0,dur:0,int:null};
 function buildTimer(){
   var left=h('span',{class:'tleft'},'—');
-  var btns=[60,90,120].map(function(sec){
+  var btns=[60,90,120,180].map(function(sec){
     return h('button',{class:'tbtn',type:'button','data-sec':sec,onclick:function(){timerStart(sec);}},String(sec));
   });
   var bar=h('div',{class:'timer',id:'timerBar'},h('div',{class:'in'},
@@ -1027,10 +1131,12 @@ function confirmAll(draft,items,CARD){
 }
 
 function finishDraft(draft,items){
-  var out=[],count=0;
-  for(var ii=0;ii<items.length;ii++){
-    var item=items[ii];
-    var st=draft.items[item.ex];
+  var out=[],count=0,seen={},order=[];
+  for(var ii=0;ii<items.length;ii++){order.push(items[ii].ex);seen[items[ii].ex]=1;}
+  for(var kx in draft.items){if(!seen[kx]) order.push(kx);}
+  for(var oi=0;oi<order.length;oi++){
+    var ex=order[oi];
+    var st=draft.items[ex];
     if(!st) continue;
     var sets=[];
     for(var i=0;i<st.sets.length;i++){
@@ -1039,7 +1145,7 @@ function finishDraft(draft,items){
       sets.push({w:s.w===''||s.w==null?null:num(s.w),r:s.r===''||s.r==null?0:num(s.r)});
     }
     if(sets.length){
-      out.push({ex:item.ex,n:EX[item.ex]?EX[item.ex].n:item.ex,sets:sets});
+      out.push({ex:ex,n:EX[ex]?EX[ex].n:ex,sets:sets});
       count+=sets.length;
     }
   }
@@ -1087,7 +1193,7 @@ function screenWeek(){
 
   if(cur>=n){
     node.appendChild(h('div',{class:'banner'},
-      h('b',null,'4 недели позади'),
+      h('b',null,'Программа завершена'),
       h('p',null,'Можно продлить программу ещё на неделю — упражнения скопируются из последней.'),
       h('button',{class:'btn',style:'max-width:200px',onclick:function(){
         var last=db.plan[db.plan.length-1];
@@ -1106,7 +1212,7 @@ function screenWeek(){
   if(db.draft){
     node.appendChild(h('div',{class:'banner'},
       h('b',null,'Есть черновик'),
-      h('p',null,DOW[dateOf(db.draft.week,db.draft.type).getDay()]+', '+fmtD(pd(db.draft.date))+' · '+db.draft.type+' · '+TITLES[db.draft.type]),
+      h('p',null,DOW[dateOf(db.draft.week,db.draft.type).getDay()]+', '+fmtD(pd(db.draft.date))+' · '+db.draft.type+' · '+dayTitle(db.draft.week,db.draft.type)),
       h('button',{class:'btn',style:'max-width:200px',onclick:function(){location.hash='#/train/'+db.draft.week+'/'+db.draft.type;}},'Продолжить')
     ));
   }
@@ -1116,6 +1222,8 @@ function screenWeek(){
     for(var k=0;k<['A','B','C'].length;k++){
       var ty=['A','B','C'][k];
       if(!dayExists(cur,ty)) continue;
+      var pdd=planDay(cur,ty);
+      if(!pdd.items||!pdd.items.length) continue;
       if(findLog(cur,ty)||isDraftKey(cur,ty)) continue;
       nextType=ty;break;
     }
@@ -1131,8 +1239,10 @@ function weekCard(w,cw,nextType){
   var open=isOpen(w,cw);
   var card=h('div',{class:'wk'+(w===cw?' now':'')+(w<cw?' past':'')+(open?' open':'')});
   var plan=db.plan[w]||{days:[]};
-  var planCount=plan.days.length, donePlan=0;
+  var planCount=0, donePlan=0;
   for(var i=0;i<plan.days.length;i++){
+    if(!plan.days[i].items||!plan.days[i].items.length) continue;
+    planCount++;
     if(findLog(w,plan.days[i].type)) donePlan++;
   }
   var hd=h('div',{class:'wk-h'},
@@ -1148,11 +1258,22 @@ function weekCard(w,cw,nextType){
 
   var days=h('div',{class:'days'});
   ['A','B','C'].forEach(function(type){
-    if(dayExists(w,type)) days.appendChild(dayRow(w,type,cw,nextType,false));
+    var pd=planDay(w,type);
+    if(pd&&pd.items&&pd.items.length) days.appendChild(dayRow(w,type,cw,nextType,false));
+    else if(pd) days.appendChild(infoDayRow(w,pd));
     else if(w===0&&type==='A') days.appendChild(dayRow(w,type,cw,nextType,true));
   });
   card.appendChild(days);
   return card;
+}
+
+function infoDayRow(w,day){
+  var dt=dateOf(w,day.type);
+  return h('div',{class:'day info'},
+    h('div',{class:'dt'},h('b',null,String(dt.getDate())),DOW[dt.getDay()]),
+    h('div',{class:'ttl'},h('b',null,day.type+' · '+(day.title||'Ноги')),h('span',null,day.note||'')),
+    h('span',{class:'st'},'')
+  );
 }
 
 function dayRow(w,type,cw,nextType,extra){
@@ -1172,7 +1293,7 @@ function dayRow(w,type,cw,nextType,extra){
   else if(k==='miss'){stTxt='пропущено';}
   else if(next){stTxt='дальше';}
 
-  var title=(type==='A'?'A · ':type==='B'?'B · ':'C · ')+SHORT[type];
+  var title=(type==='A'?'A · ':type==='B'?'B · ':'C · ')+dayShort(w,type);
   if(extra) title='A · внеплановая';
 
   var sub='';
@@ -1227,7 +1348,11 @@ function totalSets(){
 }
 function plannedCount(){
   var n=0;
-  for(var i=0;i<db.plan.length;i++) n+=db.plan[i].days.length;
+  for(var i=0;i<db.plan.length;i++){
+    for(var j=0;j<db.plan[i].days.length;j++){
+      if(db.plan[i].days[j].items&&db.plan[i].days[j].items.length) n++;
+    }
+  }
   return n;
 }
 
@@ -1485,6 +1610,18 @@ function screenRules(){
     )
   ));
   node.appendChild(h('div',{class:'sect'},
+    h('div',{class:'ttl'},'Веса и единицы'),
+    h('div',{class:'block',style:'padding:4px 14px'},
+      h('ul',{class:'list'},
+        h('li',null,'Штанга — общий рабочий вес с грифом (гриф 20 кг).'),
+        h('li',null,'Тренажёры — вес стека, как показывает тренажёр.'),
+        h('li',null,'Гантели — сумма двух гантелей; в поле пиши общий вес пары.'),
+        h('li',null,'Кнопка «+» прибавляет шаг: штанга и тренажёры +2,5 кг, гантели (пара) +5 кг.'),
+        h('li',null,'Свой вес — только повторы или секунды.')
+      )
+    )
+  ));
+  node.appendChild(h('div',{class:'sect'},
     h('div',{class:'ttl'},'Правила увеличения веса'),
     h('div',{class:'block',style:'padding:4px 14px'},
       h('ol',{class:'list'},
@@ -1501,10 +1638,9 @@ function screenRules(){
     h('div',{class:'ttl'},'Гребля и разминка'),
     h('div',{class:'block',style:'padding:4px 14px'},
       h('ul',{class:'list'},
-        h('li',null,'Разминка перед силовой: 15 мин дорожка или велосипед.'),
-        h('li',null,'Гребля — после силовой части.'),
-        h('li',null,'Среда (ноги) — только лёгкий темп, 8–10 мин.'),
-        h('li',null,'Интервалы на 3–4 неделе: 1 мин быстрее / 1 мин спокойно × 5–6. Быстрые отрезки не спринты.'),
+        h('li',null,'Разминка: 5–8 мин лёгкого кардио + суставная разминка + разминочные подходы первого упражнения (подсказка в начале тренировки).'),
+        h('li',null,'Гребля — после силовой: Пн 10–13 мин умеренно, Ср 8–10 мин легко.'),
+        h('li',null,'Пятница — ноги по плану тренера по бегу, гребля там не расписывается.'),
         h('li',null,'Если беговой нагрузки много — сокращай греблю, а не бейся за план любой ценой.')
       )
     )
@@ -1590,7 +1726,7 @@ function planWeekCard(w){
   var body=h('div',{class:'pe-body'});
   db.plan[w].days.forEach(function(day){
     var box=h('div',{class:'pe-day'});
-    box.appendChild(h('h4',null,({A:'Пн',B:'Ср',C:'Пт'})[day.type]+' · '+day.type+' — '+SHORT[day.type]));
+    box.appendChild(h('h4',null,({A:'Пн',B:'Ср',C:'Пт'})[day.type]+' · '+day.type+' — '+dayShort(w,day.type)));
     day.items.forEach(function(it,idx){box.appendChild(planItem(w,day,idx,it));});
     box.appendChild(addExSelect(function(e){
       var v=e.target.value;
@@ -1606,6 +1742,17 @@ function planWeekCard(w){
 function screenPlan(){
   var node=h('div');
   node.appendChild(h('div',{class:'hint',style:'padding:14px 16px 4px'},'Правки плана не меняют уже записанные тренировки — только будущие. Гребля идёт по таблице недель, её здесь нет.'));
+  if(!db.planRev||db.planRev<PLAN_REV){
+    node.appendChild(h('div',{class:'banner'},
+      h('b',null,'Доступен новый план'),
+      h('p',null,'Недели 3–8: понедельник и среда — верх, пятница — ноги по плану тренера. Журнал и прошлые недели не изменятся, черновик тренировки сбросится.'),
+      h('button',{class:'btn',style:'max-width:240px',onclick:async function(){
+        if(await ask('Загрузить новый план?','Недели 3–8 заменятся новой версией. Записи журнала сохранятся.','Загрузить')){
+          db.plan=clone(PLAN0); db.planRev=PLAN_REV; db.draft=null; save(); render(); toast('План обновлён');
+        }
+      }},'Загрузить новый план')
+    ));
+  }
   for(var w=0;w<db.plan.length;w++) node.appendChild(planWeekCard(w));
   node.appendChild(h('div',{style:'padding:14px 12px 34px'},
     h('button',{class:'btn',style:'width:100%',onclick:function(){
@@ -1682,6 +1829,7 @@ function renderTabs(r){
 
 function boot(){
   db=load();
+  save();
   applyTheme();
   var mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
   if(mq){
